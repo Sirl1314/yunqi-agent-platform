@@ -1,0 +1,75 @@
+name: CI Desktop
+
+on:
+  # 只监听 pull_request，未开启 main 分支保护的个人开发仓库直接推 main 不会触发 CI 排队
+  pull_request:
+    # 仅当桌面端相关目录有改动时才跑，避免三端一起跑拖慢
+    paths:
+      - 'desktop/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.github/workflows/ci-desktop.yml'
+  # 需要时可在 Actions 页面手动触发
+  workflow_dispatch:
+
+# 最小权限原则：CI 只读取仓库内容
+permissions:
+  contents: read
+
+# 同一分支的新提交取消尚未跑完的旧流水线，节省额度
+concurrency:
+  group: ci-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  desktop:
+    name: Desktop（typecheck + tests）
+    runs-on: windows-latest
+    # 防止异常任务长期占用 runner
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - name: Checkout
+        # 固定到完整 commit SHA，防止 Action 标签被篡改带来的供应链风险（v7.0.1）
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 不把 GITHUB_TOKEN 持久化到本地 git 配置，降低凭证泄漏面
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          # 关闭 setup-node 自动包管理器缓存（会预先查找 pnpm，而 pnpm 由后续 Corepack 提供）
+          package-manager-cache: false
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Resolve pnpm store path
+        id: pnpm-store
+        shell: pwsh
+        # 先解析 pnpm store 目录，供后续 actions/cache 缓存依赖包，避免每次全量下载
+        run: echo "path=$(corepack pnpm store path)" >> "$env:GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          # 缓存 pnpm 内容寻址仓库，锁文件不变时直接命中
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            pnpm-store-${{ runner.os }}-
+
+      - name: Install workspace dependencies
+        working-directory: .
+        run: corepack pnpm install --frozen-lockfile
+
+      - name: Typecheck（tsc + vue-tsc）
+        run: corepack pnpm typecheck
+
+      - name: Unit tests（离线全量）
+        run: corepack pnpm test:ci

@@ -1,0 +1,52 @@
+name: CI Cloud
+
+on:
+  # 只监听 pull_request，未开启 main 分支保护的个人开发仓库直接推 main 不会触发 CI 排队
+  pull_request:
+    # 仅当云端相关目录有改动时才跑
+    paths:
+      - 'cloud/**'
+      - '.github/workflows/ci-cloud.yml'
+  # 需要时可在 Actions 页面手动触发
+  workflow_dispatch:
+
+# 最小权限原则：CI 只读取仓库内容
+permissions:
+  contents: read
+
+# 同一分支的新提交取消尚未跑完的旧流水线，节省额度
+concurrency:
+  group: ci-cloud-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cloud:
+    name: Cloud（ruff + pytest）
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: cloud
+    steps:
+      - name: Checkout
+        # 固定到完整 commit SHA，防止 Action 标签被篡改带来的供应链风险（v7.0.1）
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # 不把 GITHUB_TOKEN 持久化到本地 git 配置，降低凭证泄漏面
+          persist-credentials: false
+
+      - name: Setup uv（Python 3.12）
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: '3.12'
+          enable-cache: true
+          cache-dependency-glob: cloud/uv.lock
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Lint（ruff 基线）
+        run: uv run ruff check .
+
+      - name: Tests（pytest 离线全量）
+        run: uv run pytest tests -q --ignore=tests/test_e2e
