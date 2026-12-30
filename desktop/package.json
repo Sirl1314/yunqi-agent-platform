@@ -94,7 +94,7 @@
     "html2canvas": "^1.4.1",
     "katex": "0.19.4",
     "lucide-vue-next": "^1.0.0",
-    "markdown-it": "^14.1.0",
+    "markdown-it": "^15.2.2",
     "marked": "^15.0.7",
     "mermaid": "13.0.0",
     "pinia": "^3.0.1",
