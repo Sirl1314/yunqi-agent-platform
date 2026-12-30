@@ -71,7 +71,7 @@
     "@ai-sdk/openai-compatible": "^1.0.0",
     "@huggingface/transformers": "^4.3.2",
     "@modelcontextprotocol/sdk": "^1.18.0",
-    "ai": "^5.0.0",
+    "ai": "^7.1.21",
     "electron-updater": "^6.6.2",
     "sharp": "^0.35.6",
     "mammoth": "^1.9.0",
