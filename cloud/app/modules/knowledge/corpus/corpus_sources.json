@@ -1,0 +1,195 @@
+[
+  {
+    "slug": "deed-tax-law",
+    "source_key": "policy:deed-tax-law-2021",
+    "space": "policy",
+    "doc_type": "law",
+    "title": "中华人民共和国契税法",
+    "doc_no": "中华人民共和国主席令第五十二号",
+    "issuer": "全国人民代表大会常务委员会",
+    "jurisdiction": "全国",
+    "effective_from": "2021-09-01",
+    "source_url": "http://www.npc.gov.cn/c2/c30834/202008/t20200811_307161.html",
+    "source_name": "中国人大网",
+    "fallbacks": [
+      "https://hainan.chinatax.gov.cn/sxpd_5_4/12128384.html"
+    ]
+  },
+  {
+    "slug": "vat-law",
+    "source_key": "policy:vat-law-2026",
+    "space": "policy",
+    "doc_type": "law",
+    "title": "中华人民共和国增值税法",
+    "doc_no": "中华人民共和国主席令第三十八号",
+    "issuer": "全国人民代表大会常务委员会",
+    "jurisdiction": "全国",
+    "effective_from": "2026-01-01",
+    "source_url": "https://szs.mof.gov.cn/zhengcefabu/202412/t20241225_3950494.htm",
+    "source_name": "财政部税政司",
+    "fallbacks": [
+      "https://shanghai.chinatax.gov.cn/sjtax/ztzl/yshj/ldjj/202412/t474700.html"
+    ]
+  },
+  {
+    "slug": "stamp-tax-law",
+    "source_key": "policy:stamp-tax-law-2022",
+    "space": "policy",
+    "doc_type": "law",
+    "title": "中华人民共和国印花税法",
+    "doc_no": "中华人民共和国主席令第八十九号",
+    "issuer": "全国人民代表大会常务委员会",
+    "jurisdiction": "全国",
+    "effective_from": "2022-07-01",
+    "source_url": "http://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311898.html",
+    "source_name": "中国人大网",
+    "fallbacks": [
+      "https://zhejiang.chinatax.gov.cn/art/2021/6/10/art_25716_82716.html"
+    ]
+  },
+  {
+    "slug": "land-vat-provisional-regulation",
+    "source_key": "policy:land-vat-regulation-1994",
+    "space": "policy",
+    "doc_type": "regulation",
+    "title": "中华人民共和国土地增值税暂行条例",
+    "doc_no": "国务院令第138号",
+    "issuer": "国务院",
+    "jurisdiction": "全国",
+    "effective_from": "1994-01-01",
+    "source_url": "https://ghzyj.sh.gov.cn/nw2505/20231010/b95a2d85e339473bb560cd9eb80348c9.html",
+    "source_name": "上海市规划和自然资源局",
+    "fallbacks": [
+      "https://www.sz.gov.cn/zfgb/1993/gb48/content/post_10090307.html"
+    ]
+  },
+  {
+    "slug": "housing-transfer-iit-notice",
+    "source_key": "policy:iit-housing-transfer-2006",
+    "space": "policy",
+    "doc_type": "policy",
+    "title": "国家税务总局关于个人住房转让所得征收个人所得税有关问题的通知",
+    "doc_no": "国税发〔2006〕108号",
+    "issuer": "国家税务总局",
+    "jurisdiction": "全国",
+    "effective_from": "2006-08-01",
+    "source_url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5193804/content.html",
+    "source_name": "国家税务总局政策法规库",
+    "fallbacks": [
+      "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/grsds/200702/t288900.html"
+    ]
+  },
+  {
+    "slug": "property-tax-policy-2024-16",
+    "source_key": "policy:property-tax-2024-16",
+    "space": "policy",
+    "doc_type": "policy",
+    "title": "财政部 税务总局 住房城乡建设部关于促进房地产市场平稳健康发展有关税收政策的公告",
+    "doc_no": "财政部 税务总局 住房城乡建设部公告2024年第16号",
+    "issuer": "财政部、税务总局、住房城乡建设部",
+    "jurisdiction": "全国",
+    "effective_from": "2024-12-01",
+    "source_url": "http://beijing.chinatax.gov.cn/bjswj/c104624/202412/93384e411d054ff880647e8f494ae804.shtml",
+    "source_name": "国家税务总局北京市税务局",
+    "fallbacks": [
+      "https://zhejiang.chinatax.gov.cn/art/2024/11/14/art_8409_84061.html"
+    ]
+  },
+  {
+    "slug": "real-estate-appraisal-code-2015",
+    "source_key": "standard:gbt-50291-2015",
+    "space": "standard",
+    "doc_type": "standard",
+    "title": "房地产估价规范",
+    "doc_no": "GB/T 50291-2015",
+    "issuer": "住房和城乡建设部、国家质量监督检验检疫总局",
+    "jurisdiction": "全国",
+    "effective_from": "2015-12-01",
+    "source_url": "http://zlxpg.com/index.php?m=home&c=View&a=index&aid=75",
+    "source_name": "中联鑫房地产评估（GB/T 50291-2015 全文转载）",
+    "fallbacks": [
+      "http://www.hnsgx.com/gujiabiaozhun/n231.html"
+    ]
+  },
+  {
+    "slug": "appraisal-agency-management-measures",
+    "source_key": "policy:appraisal-agency-measures-2005",
+    "space": "policy",
+    "doc_type": "regulation",
+    "title": "房地产估价机构管理办法",
+    "doc_no": "建设部令第142号",
+    "issuer": "建设部",
+    "jurisdiction": "全国",
+    "effective_from": "2005-12-01",
+    "source_url": "https://www.gov.cn/gongbao/content/2006/content_375795.htm",
+    "source_name": "中国政府网国务院公报",
+    "fallbacks": [
+      "https://www.jiangmen.gov.cn/bmpd/jmszfhcxjsj/ztzl/pfxxzl/fzzf/content/post_941681.html"
+    ]
+  },
+  {
+    "slug": "state-land-housing-requisition-appraisal",
+    "source_key": "policy:requisition-appraisal-2011",
+    "space": "policy",
+    "doc_type": "regulation",
+    "title": "国有土地上房屋征收评估办法",
+    "doc_no": "建房〔2011〕77号",
+    "issuer": "住房和城乡建设部",
+    "jurisdiction": "全国",
+    "effective_from": "2011-06-03",
+    "source_url": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2011/art_17339_203498.html",
+    "source_name": "中华人民共和国住房和城乡建设部",
+    "fallbacks": [
+      "https://www.gov.cn/gongbao/content/2012/content_2084253.htm"
+    ]
+  },
+  {
+    "slug": "mortgage-appraisal-guidance-2006",
+    "source_key": "policy:mortgage-appraisal-2006",
+    "space": "policy",
+    "doc_type": "regulation",
+    "title": "房地产抵押估价指导意见",
+    "doc_no": "建住房〔2006〕8号",
+    "issuer": "建设部、中国人民银行、中国银行业监督管理委员会",
+    "jurisdiction": "全国",
+    "effective_from": "2006-01-13",
+    "source_url": "http://zjj.xianning.gov.cn/xxgk/zc/zcwj/201905/t20190509_1697896.shtml",
+    "source_name": "咸宁市住房和城市更新局",
+    "fallbacks": [
+      "https://www.gov.cn/gongbao/content/2011/content_1899502.htm"
+    ]
+  },
+  {
+    "slug": "commercial-bank-collateral-management",
+    "source_key": "policy:collateral-management-2017",
+    "space": "policy",
+    "doc_type": "regulation",
+    "title": "商业银行押品管理指引",
+    "doc_no": "银监发〔2017〕16号",
+    "issuer": "中国银行业监督管理委员会",
+    "jurisdiction": "全国",
+    "effective_from": "2017-05-08",
+    "source_url": "https://jrj.sh.gov.cn/YWTBZCCX166/20170705/0031-149701.html",
+    "source_name": "上海市地方金融监督管理局",
+    "fallbacks": [
+      "http://jrjgj.nx.gov.cn/zcfg/gjzc/201706/t20170613_3054780.html"
+    ]
+  },
+  {
+    "slug": "shenzhen-real-estate-transfer-regulation",
+    "source_key": "policy:shenzhen-realestate-transfer-1992",
+    "space": "policy",
+    "doc_type": "regulation",
+    "title": "深圳经济特区房地产转让条例",
+    "doc_no": "深圳市人民代表大会常务委员会公告",
+    "issuer": "深圳市人民代表大会常务委员会",
+    "jurisdiction": "深圳市",
+    "effective_from": "1992-10-01",
+    "source_url": "https://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8049168.html",
+    "source_name": "深圳政府在线",
+    "fallbacks": [
+      "http://www.sz.gov.cn/zfgb/2020/gb1164/content/post_8049168.html",
+      "https://www.szrd.gov.cn/v2/zx/szfg/content/post_966123.html"
+    ]
+  }
+]

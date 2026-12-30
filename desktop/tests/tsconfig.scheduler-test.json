@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "rootDir": "../src",
+    "outDir": "../node_modules/.cache/scheduler-test-build",
+    "baseUrl": "..",
+    "paths": {
+      "@shared/*": ["src/shared/*"]
+    }
+  },
+  "include": [
+    "../src/main/local-db/schema.ts",
+    "../src/main/local-db/repositories/scheduled-tasks.ts",
+    "../src/main/agent/scheduler/schedule.ts"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "rootDir": "../src",
+    "outDir": "../node_modules/.cache/security-test-build",
+    "baseUrl": "..",
+    "paths": {
+      "@shared/*": ["src/shared/*"]
+    }
+  },
+  "include": [
+    "../src/main/agent/security/command-policy.ts",
+    "../src/main/agent/security/container-sandbox.ts",
+    "../src/main/agent/security/native-sandbox.ts",
+    "../src/main/agent/security/untrusted-content.ts",
+    "../src/main/agent/security/sandbox-config.ts",
+    "../src/main/agent/security/protected-path.ts",
+    "../src/main/agent/security/network-policy.ts",
+    "../src/main/agent/security/mcp-stdio-policy.ts",
+    "../src/main/agent/permission-gate.ts",
+    "../src/main/agent/tools/web-search-tool.ts",
+    "../src/main/agent/default-prompt.ts"
+  ]
+}

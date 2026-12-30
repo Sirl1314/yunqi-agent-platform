@@ -1,0 +1,38 @@
+appId: com.fangagent.desktop
+productName: 云栖
+# 阶段 30：安装包使用 ASCII 文件名，避免 latest.yml 里的下载地址出现中文需要 URL 编码
+artifactName: yunqi-setup-${version}.${ext}
+directories:
+  output: release
+  buildResources: resources
+files:
+  - out/**/*
+  - resources/**/*
+  # 阶段 30：安装包只面向 Windows x64，剔除 onnxruntime-node 里 macOS/Linux/ARM 的原生库，避免安装包无谓增大
+  - '!node_modules/onnxruntime-node/bin/napi-v6/darwin/**'
+  - '!node_modules/onnxruntime-node/bin/napi-v6/linux/**'
+  - '!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**'
+asarUnpack:
+  - resources/**
+# 阶段 39 修订：Windows 原生沙箱助手 exe 必须放在 asar 之外的真实文件路径，运行时由子进程直接启动
+extraResources:
+  - from: resources/win-sandbox
+    to: win-sandbox
+    filter:
+      - win-sandbox-helper.exe
+win:
+  # Windows 可执行文件与快捷方式图标：统一使用云栖品牌图标
+  icon: resources/icons/icon.ico
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  # 阶段 30：按当前用户安装（不需要管理员权限），静默自动更新才能直接覆盖安装
+  perMachine: false
+publish:
+  provider: generic
+  # 阶段 30：更新源地址由 scripts/package-desktop.mjs 通过 --config.publish.url 注入（与云端同源 /updates/desktop/win）；
+  # 这里的 .invalid 是保留占位域名，运行时主进程还会用 cloud-config 推导的地址调用 setFeedURL 覆盖
+  url: https://updates.invalid/desktop/win

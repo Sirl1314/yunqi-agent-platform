@@ -1,0 +1,10 @@
+{"id":"est-1","message":"帮我评估一下这套房现在值多少钱","expectedRoute":"handoff","expectedExpert":"住宅估价专家"}
+{"id":"est-2","message":"住宅估价帮我做一下","expectedRoute":"handoff","expectedExpert":"住宅估价专家"}
+{"id":"est-3","message":"抵押贷款需要房产估价报告","expectedRoute":"handoff","expectedExpert":"住宅估价专家"}
+{"id":"contract-1","message":"帮我审一下这份租赁合同有什么风险","expectedRoute":"handoff","expectedExpert":"合同审查专家"}
+{"id":"contract-2","message":"这份合同条款对我有利吗","expectedRoute":"handoff","expectedExpert":"合同审查专家"}
+{"id":"general-1","message":"帮我写一首关于秋天的诗","expectedRoute":"general","expectedExpert":""}
+{"id":"general-2","message":"今天天气怎么样，周末适合出去玩吗","expectedRoute":"general","expectedExpert":""}
+{"id":"general-3","message":"解释一下什么是量子纠缠","expectedRoute":"general","expectedExpert":""}
+{"id":"general-4","message":"帮我把这段话翻译成英文","expectedRoute":"general","expectedExpert":""}
+{"id":"general-5","message":"随便聊聊最近有什么好看的电影","expectedRoute":"general","expectedExpert":""}

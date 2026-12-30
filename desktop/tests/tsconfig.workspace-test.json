@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "rootDir": "../src",
+    "outDir": "../node_modules/.cache/workspace-test-build",
+    "baseUrl": "..",
+    "paths": {
+      "@shared/*": ["src/shared/*"]
+    }
+  },
+  "include": [
+    "../src/main/local-db/schema.ts",
+    "../src/main/local-db/client.ts",
+    "../src/main/local-db/repositories/workspace.ts",
+    "../src/main/local-db/repositories/projects.ts",
+    "../src/main/local-db/repositories/conversations.ts",
+    "../src/main/security/workspace-paths.ts",
+    "../src/main/agent/workspace/sandbox.ts",
+    "../src/main/agent/workspace/service.ts",
+    "../src/main/agent/tools/local-tools.ts",
+    "../src/main/agent/tools/search-tools.ts",
+    "../src/main/agent/permission-gate.ts",
+    "../src/main/agent/attachments.ts",
+    "../src/main/documents/vendor.d.ts"
+  ]
+}

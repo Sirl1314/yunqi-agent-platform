@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "rootDir": "../src",
+    "outDir": "../node_modules/.cache/markdown-test-build"
+  },
+  "include": [
+    "../src/renderer/src/utils/markdownCore.ts",
+    "../src/shared/chat-render-config.ts"
+  ]
+}

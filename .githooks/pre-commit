@@ -1,0 +1,3 @@
+#!/bin/sh
+# 阶段 71：Git 提交前门禁入口，实际逻辑在 Node 脚本中，Windows / Linux / macOS 共用
+node scripts/pre-commit.mjs

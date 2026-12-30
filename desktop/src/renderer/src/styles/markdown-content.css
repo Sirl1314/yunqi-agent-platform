@@ -1,0 +1,326 @@
+/**
+ * 阶段 38：Markdown 内容增强样式（聊天消息正文与右侧 Markdown 产物预览共用）。
+ * 类名统一 md-* 前缀；选择器带 .markdown-body 作用域，避免污染其它页面。
+ * 与组件 scoped 样式叠加时通过更高特异性覆盖旧的裸 pre / table 规则，保证两处渲染一致。
+ */
+
+/* ---------- 数学公式（KaTeX） ---------- */
+.markdown-body .md-math-block {
+  margin: 10px 0;
+  padding: 10px 12px;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* 行间公式本身自带上下外边距，放进容器后清零避免双倍留白 */
+.markdown-body .md-math-block .katex-display {
+  margin: 0;
+}
+
+/* 行内公式略放大一点，与正文中文行高更协调 */
+.markdown-body .katex {
+  font-size: 1.06em;
+}
+
+/* 公式渲染失败时的源码回退：保持可读等宽文本，不撑破消息宽度 */
+.markdown-body .md-math-fallback {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 行内公式回退：浅色底纹提示这是未排版的源码 */
+.markdown-body code.md-math-fallback {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+/* 行间公式回退：整体包一层容器 */
+.markdown-body .md-math-block-fallback {
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+}
+
+/* ---------- 代码块头部栏与复制按钮 ---------- */
+.markdown-body .md-code-block {
+  margin: 8px 0 10px;
+  max-width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1f2329;
+  border: 1px solid var(--border);
+}
+
+/* 代码本体：去掉旧裸 pre 的外边距和圆角，由外层容器统一控制 */
+.markdown-body .md-code-block > pre.hljs {
+  margin: 0;
+  padding: 12px 14px;
+  max-width: 100%;
+  overflow-x: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* 代码文本：自动折行，长行不截断；复制取 textContent 不受折行影响 */
+.markdown-body .md-code-block > pre.hljs > code {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #e6e6e6;
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 头部栏：左侧语言名，右侧复制/切换按钮 */
+.markdown-body .md-code-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 12px;
+  background: #171a1f;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* 语言标签：占满剩余宽度，过长省略 */
+.markdown-body .md-code-lang {
+  flex: 1;
+  min-width: 0;
+  color: #9aa3ad;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 复制按钮（代码 / 表格 / Mermaid 源码共用） */
+.markdown-body .md-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #c3cad2;
+  font-size: 11.5px;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* 悬停高亮 */
+.markdown-body .md-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* 图标容器 */
+.markdown-body .md-copy-btn .md-copy-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 默认隐藏勾选图标，复制成功后显示 */
+.markdown-body .md-copy-btn .md-copy-icon-check {
+  display: none;
+}
+
+/* 已复制状态：绿色文字与边框，切换成勾选图标 */
+.markdown-body .md-copy-btn.is-copied {
+  color: #6ee7a0;
+  border-color: rgba(110, 231, 160, 0.35);
+}
+
+/* 已复制时隐藏复制图标、显示勾选图标 */
+.markdown-body .md-copy-btn.is-copied .md-copy-icon-copy {
+  display: none;
+}
+
+.markdown-body .md-copy-btn.is-copied .md-copy-icon-check {
+  display: inline-flex;
+}
+
+/* ---------- Mermaid 图表块 ---------- */
+/* 渲染舞台：浅色底承接 Mermaid 默认主题，横向超出可滚动 */
+.markdown-body .md-mermaid-stage {
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+/* 图表自适应容器宽度 */
+.markdown-body .md-mermaid-stage svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 源码视图隐藏渲染舞台 */
+.markdown-body .md-mermaid[data-mermaid-view='source'] .md-mermaid-stage {
+  display: none;
+}
+
+/* 图表视图隐藏源码区 */
+.markdown-body .md-mermaid[data-mermaid-view='diagram'] .md-mermaid-source {
+  display: none;
+}
+
+/* 渲染失败提示条 */
+.markdown-body .md-mermaid-error {
+  padding: 6px 12px 8px;
+  color: #f0a8a8;
+  font-size: 11.5px;
+  background: #1f2329;
+}
+
+/* 图表块头部栏里的切换按钮沿用复制按钮样式，宽度随文案自然变化 */
+.markdown-body .md-mermaid-toggle {
+  white-space: nowrap;
+}
+
+/* ---------- 表格工具栏与滚动容器 ---------- */
+.markdown-body .md-table-wrap {
+  margin: 10px 0;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-base);
+}
+
+/* 表格头部栏：浅色风格，与代码块暗色头部栏区分 */
+.markdown-body .md-table-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px 5px 12px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.markdown-body .md-table-bar .md-code-lang {
+  color: var(--text-secondary);
+}
+
+.markdown-body .md-table-bar .md-copy-btn {
+  border-color: var(--border);
+  background: var(--bg-base);
+  color: var(--text-secondary);
+}
+
+.markdown-body .md-table-bar .md-copy-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.markdown-body .md-table-bar .md-copy-btn.is-copied {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+
+/* 横向滚动容器：宽表在消息列内横向滚动，不撑宽布局 */
+.markdown-body .md-table-scroll {
+  overflow-x: auto;
+}
+
+/* 覆盖旧裸 table 规则：恢复真实表格布局，由外层滚动容器负责溢出 */
+.markdown-body .md-table-wrap > .md-table-scroll > table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  overflow: visible;
+  font-size: 13px;
+}
+
+/* 单元格：去掉旧外框，仅保留内部细分隔线 */
+.markdown-body .md-table-wrap table th,
+.markdown-body .md-table-wrap table td {
+  padding: 6px 10px;
+  text-align: left;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* 最后一列去掉右边线 */
+.markdown-body .md-table-wrap table th:last-child,
+.markdown-body .md-table-wrap table td:last-child {
+  border-right: none;
+}
+
+/* 最后一行去掉底边线 */
+.markdown-body .md-table-wrap table tr:last-child td {
+  border-bottom: none;
+}
+
+/* 表头：浅色底、加粗、不换行 */
+.markdown-body .md-table-wrap table th {
+  background: var(--bg-surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- 任务列表复选框 ---------- */
+/* 含任务项的无序/有序列表去掉默认圆点并收紧缩进 */
+.markdown-body .md-task-list {
+  list-style: none;
+  padding-left: 4px;
+}
+
+/* 任务项本身也不显示列表标记 */
+.markdown-body .md-task-item {
+  list-style: none;
+}
+
+/* 只读复选框：用原生 input 自绘外观，明暗主题都跟随变量 */
+.markdown-body .md-task-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 14px;
+  height: 14px;
+  margin: 0 6px 0 0;
+  vertical-align: -2px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-base);
+}
+
+/* 已勾选：反色填充 */
+.markdown-body .md-task-checkbox:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* 已勾选勾号：用旋转边框绘制，不额外引入字体图标 */
+.markdown-body .md-task-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 3.5px;
+  top: 0.5px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--accent-text);
+  border-width: 0 1.8px 1.8px 0;
+  transform: rotate(45deg);
+}

@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "rootDir": "../src",
+    "outDir": "../node_modules/.cache/overview-test-build",
+    "baseUrl": "..",
+    "paths": {
+      "@shared/*": ["src/shared/*"]
+    }
+  },
+  "include": [
+    "../src/main/local-db/schema.ts",
+    "../src/main/local-db/client.ts",
+    "../src/main/local-db/memory-ranking.ts",
+    "../src/main/local-db/memory-embedding.ts",
+    "../src/main/local-db/repositories/memories.ts",
+    "../src/main/local-db/repositories/conversation-overview.ts",
+    "../src/main/local-db/repositories/conversations.ts",
+    "../src/main/local-db/repositories/projects.ts",
+    "../src/main/local-db/repositories/agent-runs.ts",
+    "../src/main/local-db/repositories/todo-items.ts",
+    "../src/main/local-db/repositories/subagent-runs.ts",
+    "../src/main/agent/conversation-overview.ts"
+  ]
+}

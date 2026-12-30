@@ -1,0 +1,24 @@
+{
+  "name": "yunqi-agent-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "云栖多租户房产 Agent 平台（桌面端 + 运营后台 + 云端控制面）",
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "lint": "eslint desktop/src admin-web/src",
+    "lint:fix": "eslint desktop/src admin-web/src --fix",
+    "verify:desktop": "corepack pnpm --dir desktop verify",
+    "verify:admin": "corepack pnpm --dir admin-web typecheck && corepack pnpm --dir admin-web build",
+    "verify:cloud": "node scripts/verify-cloud.mjs",
+    "verify": "corepack pnpm lint && corepack pnpm verify:desktop && corepack pnpm verify:admin && corepack pnpm verify:cloud",
+    "prepare": "node scripts/install-git-hooks.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

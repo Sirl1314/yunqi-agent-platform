@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+out/
+release/
+build/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Local data
+*.db
+*.sqlite
+*.sqlite3
+userData/
+logs/
+# 真实模型评测产物（报告可能包含模型输出与任务细节，默认不提交）
+desktop/eval-results/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+# 运行日志
+*.err.log
+*.out.log
+# 桌面端 dev 启动重定向日志
+desktop/dev-*.log
+# 阶段 30：桌面端更新安装包与 latest.yml 由发布脚本上传到服务器，不进仓库
+deploy/updates/*
+!deploy/updates/.gitkeep
+
+# 历史遗留参考文件（本地静态参考，不提交）
+docs/云栖统一房产标准字段字典 v1.0.xlsx
+/房产标准字段字典-v1.0.xlsx
+
+# 阶段 39 修订：Windows 原生沙箱助手 exe 由 scripts/build-win-sandbox-helper.mjs 编译生成，不进仓库
+desktop/resources/win-sandbox/*.exe
+
+# 仓库仅保留代码：文档、交接说明与本地报告只留本地，不提交到 GitHub
+docs/
+AGENTS.md
+README.md
+e2e-report-*/
+.github/pull_request_template.md

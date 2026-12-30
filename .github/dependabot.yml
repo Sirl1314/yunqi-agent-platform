@@ -1,0 +1,46 @@
+# 阶段 71 安全加固：依赖与 GitHub Actions 自动更新策略
+# 阶段 72：pnpm workspace 只保留根目录 npm 扫描，避免根目录与子目录重复 PR；组更新仅聚合 minor/patch，大版本单独提 PR
+# 阶段 73：收紧同时开放的 PR 数量，避免多个 PR 同时触发 CI 挤占并发名额、排队变慢
+version: 2
+updates:
+  # GitHub Actions 固定在 commit SHA，由 Dependabot 每周检查新版本并提 PR
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # 同时最多 2 个 Actions 升级 PR，减少无谓的 CI 并发
+    open-pull-requests-limit: 2
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+
+  # 根 pnpm workspace 统一扫描 root / desktop / admin-web，共用一份 pnpm-lock.yaml
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # 同时最多 3 个 npm 升级 PR，避免一次性开十几个 PR 把 CI 并发占满
+    open-pull-requests-limit: 3
+    groups:
+      npm-minor-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+
+  # 云端 FastAPI / Python 依赖（uv.lock）
+  - package-ecosystem: uv
+    directory: /cloud
+    schedule:
+      interval: weekly
+    # 同时最多 3 个 uv 升级 PR，避免多个 PR 同时触发 CI 排队
+    open-pull-requests-limit: 3
+    groups:
+      cloud-minor-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch

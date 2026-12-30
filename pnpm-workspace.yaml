@@ -1,0 +1,30 @@
+packages:
+  - desktop
+  - admin-web
+
+allowBuilds:
+  electron: true
+  electron-winstaller: true
+  esbuild: true
+  onnxruntime-node: true
+  protobufjs: true
+
+minimumReleaseAgeExclude:
+  - katex@0.19.4
+  - '@isaacs/nonrecursive-glob-match@1.1.14'
+  - minimatch@11.0.30
+
+# 阶段 72 安全修复：覆盖 electron-builder / AI SDK 等传递依赖中的已知漏洞版本（pnpm 12 配置统一放在 workspace 文件）
+overrides:
+  tar: ^8.2.3
+  undici: ^7.30.5
+  semver: ^7.8.6
+  minimatch: ^11.0.30
+  # 阶段 72 二次清理：office-text-extractor 4 传递依赖刷新后新披露漏洞的修复版本
+  mammoth: ^1.12.3
+  js-yaml: ^4.3.2
+  fflate: ^0.8.3
+  file-type: ^21.3.2
+
+# SheetJS 官方修复版只通过官网 CDN tarball 分发（npm 上 0.18.5 已停止更新且存在漏洞），允许该受控 URL 依赖
+blockExoticSubdeps: false

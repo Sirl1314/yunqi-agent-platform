@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "rootDir": "../src",
+    "outDir": "../node_modules/.cache/system-tools-test-build",
+    "baseUrl": "..",
+    "paths": {
+      "@shared/*": ["src/shared/*"]
+    }
+  },
+  "include": [
+    "../src/main/agent/tools/system-tools.ts",
+    "../src/main/agent/permission-gate.ts",
+    "../src/main/agent/tools/system-tool-meta.ts",
+    "../src/main/local-db/schema.ts"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "rootDir": "../src",
+    "outDir": "../node_modules/.cache/todo-test-build",
+    "baseUrl": "..",
+    "paths": {
+      "@shared/*": ["src/shared/*"]
+    }
+  },
+  "include": [
+    "../src/main/local-db/schema.ts",
+    "../src/main/local-db/client.ts",
+    "../src/main/local-db/repositories/todo-items.ts",
+    "../src/main/agent/todo/service.ts",
+    "../src/main/agent/tools/todo-tools.ts"
+  ]
+}

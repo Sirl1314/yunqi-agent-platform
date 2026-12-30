@@ -1,0 +1,71 @@
+# 显式指定 Compose 项目名，避免与其他项目（默认取目录名 deploy）冲突导致容器/网络/数据卷混用
+name: yunqi-agent
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: fang-agent-nginx
+    ports:
+      # 对外 HTTP 端口：默认 80；无域名/未备案时可在 deploy/.env 设 HTTP_PORT=8080 规避 80 端口拦截
+      - "${HTTP_PORT:-80}:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      # 阶段 30：桌面端更新包目录只读挂载给 nginx，对外提供 /updates/ 静态更新源
+      - ./updates:/usr/share/nginx/html/updates:ro
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: ../cloud
+    container_name: fang-agent-api
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-fang}:${POSTGRES_PASSWORD:-fang}@postgres:5432/${POSTGRES_DB:-fang_agent}
+      REDIS_URL: redis://redis:6379/0
+      MINIO_ENDPOINT: minio:9000
+    volumes:
+      # 阶段 43：企业知识库本地 ONNX 模型目录（宿主机 ../models 只读挂载到容器 /models）
+      - ../models:/models:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      minio:
+        condition: service_started
+
+  postgres:
+    # 阶段 43：使用内置 pgvector 扩展的 PostgreSQL 16 镜像（知识库 embedding vector(512) / HNSW）
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-fang}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fang}
+      POSTGRES_DB: ${POSTGRES_DB:-fang_agent}
+    volumes:
+      - fang_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fang} -d ${POSTGRES_DB:-fang_agent}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - fang_redis_data:/data
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    volumes:
+      - fang_minio_data:/data
+
+volumes:
+  fang_pg_data:
+  fang_redis_data:
+  fang_minio_data:

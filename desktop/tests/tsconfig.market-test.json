@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "rootDir": "../src",
+    "outDir": "../node_modules/.cache/market-test-build",
+    "baseUrl": "..",
+    "paths": {
+      "@shared/*": ["src/shared/*"]
+    }
+  },
+  "include": [
+    "../src/main/local-db/schema.ts",
+    "../src/main/local-db/client.ts",
+    "../src/main/local-db/repositories/skill-packages.ts",
+    "../src/main/agent/skills/loader.ts",
+    "../src/main/agent/skills/scanner.ts",
+    "../src/main/agent/skills/zip.ts",
+    "../src/main/agent/skills/importer.ts",
+    "../src/main/market/catalog.ts",
+    "../src/main/market/adapters.ts",
+    "../src/main/market/cloud-official.ts",
+    "../src/main/mcp/cloud-token.ts",
+    "../src/shared/official-market-templates.ts",
+    "../src/main/market/mcp-json.ts",
+    "../src/main/market/importer.ts"
+  ]
+}
