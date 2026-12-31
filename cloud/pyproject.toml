@@ -27,7 +27,7 @@ dependencies = [
   "bm25s>=0.2.0",
   "onnxruntime>=1.20.0",
   # tokenizers 1.0 移除了 no_padding/enable_truncation/encode_batch 旧 API，阶段 43 推理代码按其 0.2x API 编写
-  "tokenizers>=0.20.0,<1.0.0",
+  "tokenizers>=0.20.0,<2.0.0",
   "pymupdf>=1.25.0",
   # 阶段 67：网页正文提取与噪声清洗（trafilatura 主提取 + 行级清洗兜底）
   "trafilatura>=2.4.0",
